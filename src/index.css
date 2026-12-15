@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-void: #050507;
+  --color-surface: #0A0A0E;
+  --color-gold: #FFB703;
+  --color-amber: #FB8500;
+  --color-cyan: #38BDF8;
+  --color-cobalt: #2563EB;
+}
+
+@layer base {
+  html {
+    background-color: #050507;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050507;
+    color: #F8FAFC;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
+  }
+
+  /* Crisp borderless legibility directly over the open 3D particle canvas */
+  main :is(h1, h2, h3, h4, p, li, a, label, button):not(.nox-text-stroke) {
+    text-shadow: 0 2px 14px rgba(5, 5, 7, 0.82), 0 1px 3px rgba(5, 5, 7, 0.9);
+  }
+}
+
+/* Editorial outlined display text for marquee contrast */
+.nox-text-stroke {
+  -webkit-text-stroke: 1px rgba(248, 250, 252, 0.34);
+  color: transparent;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 183, 3, 0.55);
+}
+
+/* Hide default system cursor only on fine-pointer desktops where CustomCursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.nox-custom-cursor-active,
+  html.nox-custom-cursor-active * {
+    cursor: none !important;
+  }
+}
